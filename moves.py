@@ -20,6 +20,7 @@ quickAttack = Move('normal',40,100,'Quick Attack', None, priority=1)
 thrash = Move('normal',100,100,'Thrash', selfBuffingEffect, 0, -1, -1, 100, affected='user')
 lunge = Move('normal', 60, 100, 'Lunge', None)
 pressureCook = Move('normal', 20, 100, 'Pressure Cook', selfBuffingEffect, 1, 1, 1, 100, affected='user')
+duelToTheDeath = Move('normal',0,100,'Duel to the Death', selfBuffingEffect, 2, -2, 0, 100, affected='user')
 #Electric
 staticScramble = Move('electric',70,90,'Static Scramble', staticScrambleEffect, effectChance=30, affected='user')
 powerSavingMode = Move('electric',0,100,'Power Saving Mode', selfBuffingEffect, -1, -1, -1, 100, affected='victim')
