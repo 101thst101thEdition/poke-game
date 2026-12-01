@@ -39,6 +39,9 @@ class Creature:
         return f"{self.name} ({self.type}) - HP: {self.currenthp}/{self.maxhp}, Attack: {self.attack}, Defense: {self.defense}, Speed: {self.speed}, Moves: {[move.name for move in self.moves]}"
     def isAlive(self):
         return self.currenthp > 0
+    def resetTempBuffs(self):
+        self.tempAttack = self.tempDefense = self.tempSpeed = 1
+        self.attackBuff = self.defenseBuff = self.speedBuff = 0
 
 class Party:
     def __init__(self, p1, p2=None, p3=None):
@@ -56,6 +59,7 @@ class Party:
         return d
     def switch(self, switchTo):
         if switchTo.isAlive() and switchTo != self.party[self.activeSlot] and switchTo in self.party:
+            self.party[self.activeSlot].resetTempBuffs()
             self.activeSlot = self.party.index(switchTo)
             return self.party[self.activeSlot]
     def whoIsActive(self):
