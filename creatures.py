@@ -38,7 +38,6 @@ creatureData = {
     'Boltolt':{
         'type':'electric','hp':40,'attack':80,'defense':30,'speed':80,
         'moves':[fissionBolt, thunderShock, powerSavingMode]
-    
     },
     #Rock Creatures
     'Rockjaw':{
@@ -48,14 +47,14 @@ creatureData = {
     #Flying Creature
     'Dartlix':{
         'type':'flying','hp':70,'attack':65,'defense':50,'speed':80,
-        'moves':[staticScramble, thunderShock, powerSavingMode]
+        'moves':[dartThrow,skyDive, duelToTheDeath]
     }
 }
 
 def buildCreature(name, moves=None):
     data = creatureData[name]
     moveNames = moves if moves is not None else data['moves']
-    moveObjects = [allMoves[m] for m in moveNames]
+    moveObjects = [m for m in moveNames]
     return Creature(data['type'], data['hp'], data['attack'], data['defense'],
                     data['speed'], moveObjects[0], name, *moveObjects[1:3])
 
