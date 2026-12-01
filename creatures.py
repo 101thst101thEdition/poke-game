@@ -29,6 +29,26 @@ creatureData = {
     'Purven':{
         'type':'normal','hp':70,'attack':40,"defense":85,'speed':40,
         'moves': [thrash, pressureCook, quickAttack]
+    },
+    #Electric Creatures
+    'Voltile':{
+        'type':'electric','hp':65,'attack':75,'defense':40,'speed':70,
+        'moves':[staticScramble, thunderShock, powerSavingMode]
+    },
+    'Boltolt':{
+        'type':'electric','hp':40,'attack':80,'defense':30,'speed':80,
+        'moves':[fissionBolt, thunderShock, powerSavingMode]
+    
+    },
+    #Rock Creatures
+    'Rockjaw':{
+        'type':'rock','hp':90,'attack':45,'defense':80,'speed':20,
+        'moves':[rockThrow, rockSlide, rockOn]
+    },
+    #Flying Creature
+    'Dartlix':{
+        'type':'flying','hp':70,'attack':65,'defense':50,'speed':80,
+        'moves':[staticScramble, thunderShock, powerSavingMode]
     }
 }
 
@@ -39,20 +59,20 @@ def buildCreature(name, moves=None):
     return Creature(data['type'], data['hp'], data['attack'], data['defense'],
                     data['speed'], moveObjects[0], name, *moveObjects[1:3])
 
-#Fire Creature
+#Fire Creatures
 flamup = buildCreature('Flamup')
-#Water Creature
+#Water Creatures
 tidalotl = buildCreature("Tidalotl")
-#Grass Creature
+#Grass Creatures
 mossbeetle = buildCreature('Mossbeetle')
-#Normal Creature
+#Normal Creatures
 mausef = buildCreature('Mausef')
 rostirre = buildCreature('Rostirre')
 purven = buildCreature('Purven')
-#Electric Creature
-voltile = Creature('electric',65,75,40,70,staticScramble,'Voltile', move2=fireDance, move3=leechLife)
-boltolt = Creature('electric',40, 80, 30, 80,fissionBolt,'Boltolt')
-#Rock Creature
-rockjaw = Creature('rock',90,45,80,20,rockSlide,'Rockjaw')
-#Flying Creature
-dartlix = Creature('flying',70,65,50,80,dartThrow,'Dartlix')
+#Electric Creatures
+voltile = buildCreature('Voltile')
+boltolt = buildCreature('Boltolt')
+#Rock Creatures
+rockjaw = buildCreature('Rockjaw')
+#Flying Creatures
+dartlix = buildCreature('Dartlix')
