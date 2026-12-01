@@ -1,9 +1,9 @@
 from models import Party
 from creatures import *
-import copy
 
-gymLeaderMausef = copy.copy(mausef)
-gymLeaderRostirre = copy.copy(rostirre)
-gymLeaderPurven = copy.copy(purven)
+gymLeaderMausef = buildCreature('Mausef')
+gymLeaderRostirre = buildCreature('Rostirre')
+gymLeaderPurven = buildCreature('Purven')
 gymLeaderParty = Party(gymLeaderRostirre,gymLeaderPurven,gymLeaderMausef)
 
+playerParty = Party(flamup,mossbeetle,tidalotl)
