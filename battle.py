@@ -45,6 +45,8 @@ def attack(attacker, victim, move):
 
 def playRound(creature1, move1, creature2):
     tempMove = botChooseMove(creature2, creature1)
+    if move1 == 'switch':
+        playerParty.switch(input('Switch to who'))
     if move1.priority > tempMove.priority:
         first = creature1
         second = creature2
