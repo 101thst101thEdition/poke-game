@@ -58,9 +58,18 @@ class Party:
                 d.append(c)
         return d
     def switch(self, switchTo):
+        if switchTo == 'next':
+            if self.activeSlot < len(self.party)-1:
+                self.party[self.activeSlot].resetTempBuffs()
+                if self.party[self.activeSlot+1].isAlive():
+                    self.activeSlot = self.activeSlot+1 
+            else:
+                return 'win'
         if switchTo.isAlive() and switchTo != self.party[self.activeSlot] and switchTo in self.party:
             self.party[self.activeSlot].resetTempBuffs()
             self.activeSlot = self.party.index(switchTo)
             return self.party[self.activeSlot]
+        else:
+            return
     def whoIsActive(self):
         return self.party[self.activeSlot]
