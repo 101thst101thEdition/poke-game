@@ -1,6 +1,7 @@
 from creatures import *
 from moves import *
 from typechart import *
+from parties import *
 import random
 
 def attack(attacker, victim, move):
@@ -43,10 +44,15 @@ def attack(attacker, victim, move):
                     move.effect(attacker if move.affected == 'user' else victim, move.effectX, move.effectY, move.effectZ, 0)
 
 
-def playRound(creature1, move1, creature2, switch=None, switchToWho = None):
+def playRound(creature1, move1, creature2, switchToWho = None):
     tempMove = botChooseMove(creature2, creature1)
-    if switch is not None and switchToWho is not None:
+    if switchToWho is not None:
         playerParty.switch(switchToWho)
+        first = creature2
+        second = switchToWho
+        move = tempMove
+        attack(first, second, move)
+        return
     if move1.priority > tempMove.priority:
         first = creature1
         second = creature2
