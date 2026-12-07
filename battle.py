@@ -44,7 +44,7 @@ def attack(attacker, victim, move):
                     move.effect(attacker if move.affected == 'user' else victim, move.effectX, move.effectY, move.effectZ, 0)
 
 
-def playRound(creature1, move1, creature2, switchToWho = None):
+def playRound(creature1, move1, creature2, switchToWho = None, botParty = None):
     tempMove = botChooseMove(creature2, creature1)
     if switchToWho is not None:
         playerParty.switch(switchToWho)
@@ -86,8 +86,21 @@ def playRound(creature1, move1, creature2, switchToWho = None):
                 move = tempMove
                 move2 = move1
     attack(first, second, move)
+    print(f'Bot move: {tempMove.name}')
     if second.isAlive():
         attack(second, first, move2)
+        if not first.isAlive():
+            print(f"{first.name} has fainted!")
+            if first == creature1:
+                playerParty.switch('next')
+            elif first == creature2:
+                botParty.switch('next')
+    elif not second.isAlive():
+        print(f"{second.name} has fainted!")
+        if second == creature1:
+            playerParty.switch('next')
+        elif second == creature2:
+            botParty.switch('next')
 
 def botChooseMove(user, target):
     bestMove = user.moves[0]

@@ -63,8 +63,8 @@ class Party:
                 self.party[self.activeSlot].resetTempBuffs()
                 if self.party[self.activeSlot+1].isAlive():
                     self.activeSlot = self.activeSlot+1 
-            else:
-                return 'win'
+            return self.party[self.activeSlot]
+        return switchTo
         if switchTo.isAlive() and switchTo != self.party[self.activeSlot] and switchTo in self.party:
             self.party[self.activeSlot].resetTempBuffs()
             self.activeSlot = self.party.index(switchTo)
