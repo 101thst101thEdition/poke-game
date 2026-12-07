@@ -14,6 +14,8 @@ class Move:
             self.affected = affected
     def __str__(self):
         return f"{self.name} ({self.type}) - P: {self.power}, Acc: {self.accuracy}%"
+    def name(self):
+        return self.name
 
 class Creature:
     def __init__(self, ctype, maxhp, attack, defense, speed, startingMove, shownName, move2 = None, move3 = None):

@@ -43,15 +43,19 @@ def attack(attacker, victim, move):
                 if random.randint(1, 100) <= move.effectChance:
                     move.effect(attacker if move.affected == 'user' else victim, move.effectX, move.effectY, move.effectZ, 0)
 
-
+botRecentlyUsedMove = None
 def playRound(creature1, move1, creature2, switchToWho = None, botParty = None):
+    global botRecentlyUsedMove
     tempMove = botChooseMove(creature2, creature1)
-    if switchToWho is not None:
+    if switchToWho is not None and switchToWho.isAlive():
         playerParty.switch(switchToWho)
         first = creature2
         second = switchToWho
         move = tempMove
         attack(first, second, move)
+        return
+    elif switchToWho is not None and not switchToWho.isAlive():
+        print(f"{switchToWho.name} has fainted! You cannot switch to it.")
         return
     if move1.priority > tempMove.priority:
         first = creature1
@@ -87,6 +91,7 @@ def playRound(creature1, move1, creature2, switchToWho = None, botParty = None):
                 move2 = move1
     attack(first, second, move)
     print(f'Bot move: {tempMove.name}')
+    botRecentlyUsedMove = tempMove
     if second.isAlive():
         attack(second, first, move2)
         if not first.isAlive():
@@ -147,3 +152,7 @@ def botChooseMove(user, target):
             bestDamage = damage
             bestMove = move
     return bestMove
+
+def whatBotMoveUsedRecently():
+    global botRecentlyUsedMove
+    return botRecentlyUsedMove

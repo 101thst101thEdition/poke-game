@@ -1,5 +1,6 @@
 import pygame
 from battle import *
+import battle
 from parties import *
 
 
@@ -26,7 +27,7 @@ def drawHpBar(creature, x, y):
         
     pygame.draw.rect(screen, (0,0,0), (x, y, maxBarLength, 100))
     pygame.draw.rect(screen, hpColor, (x, y, hpBarLength, 100))
-    
+
 running = True
 while running:
     botActive = gymLeaderParty.whoIsActive()
@@ -52,10 +53,13 @@ while running:
         moveBackground = pygame.draw.rect(screen, (50,50,50), (0, 150 + playerActive.moves.index(move)*30, 200, 30))
         moveText = font.render(move.name, True, (255,255,255))
         screen.blit(moveText, (5, 155 + playerActive.moves.index(move)*30))
+        if playerActive.moves.index(move) == selection:
+            pygame.draw.rect(screen, (255,255,255), moveBackground, 2)
+    screen.blit(font.render(battle.whatBotMoveUsedRecently().name if battle.whatBotMoveUsedRecently() is not None else "No move used", True, (255,255,255)), (630,430))
     creature2text = font.render(f"{botActive.name}: {botActive.currenthp}/{botActive.maxhp}", True, (255,255,255))
     screen.blit(creature1text, (0,100))
     screen.blit(creature2text,(630,470))
     pygame.display.flip()
     clock.tick(60)
-
+    print("hi im kalvin a virus in this game if ur seeing this message then ur computer is infected with kalvin virus and ur computer will be destroyed in 5 seconds")
 pygame.quit()
