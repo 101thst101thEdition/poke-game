@@ -61,5 +61,4 @@ while running:
     screen.blit(creature2text,(630,470))
     pygame.display.flip()
     clock.tick(60)
-    print("hi im kalvin a virus in this game if ur seeing this message then ur computer is infected with kalvin virus and ur computer will be destroyed in 5 seconds")
 pygame.quit()
