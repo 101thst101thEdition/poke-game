@@ -2,6 +2,7 @@ import pygame
 from battle import *
 import battle
 from parties import *
+import math
 
 
 pygame.init()
@@ -27,8 +28,11 @@ def drawHpBar(creature, x, y):
         
     pygame.draw.rect(screen, (0,0,0), (x, y, maxBarLength, 100))
     pygame.draw.rect(screen, hpColor, (x, y, hpBarLength, 100))
-
+miscText = "Press SPACE to attack, UP/DOWN to select move"
+botMiscText = "The bot is ready to attack, but is waiting for you to select a move"
 running = True
+botThinking = False
+initialTick = None
 while running:
     botActive = gymLeaderParty.whoIsActive()
     playerActive = playerParty.whoIsActive()
@@ -36,15 +40,23 @@ while running:
         if event.type == pygame.QUIT:
             running = False
         if event.type == pygame.KEYDOWN: 
-            if event.key == pygame.K_SPACE:
+            if event.key == pygame.K_SPACE and not botThinking:
                 if playerActive.isAlive() and botActive.isAlive():
-                    playRound(playerActive, playerActive.moves[selection], botActive, switchToWho = None, botParty = gymLeaderParty)
-            if event.key == pygame.K_UP:
+                    botThinking = True
+                    initialTick = pygame.time.get_ticks()
+            if event.key == pygame.K_UP and not botThinking:
                 selection = (selection - 1) % len(playerActive.moves)
-            if event.key == pygame.K_DOWN:
+            if event.key == pygame.K_DOWN and not botThinking:
                 selection = (selection + 1) % len(playerActive.moves)
             print(f"Selected move: {playerActive.moves[selection].name}")
     screen.fill((30,30,30))
+    if botThinking and pygame.time.get_ticks() - initialTick >= 2000:
+        botThinking = False
+        playRound(playerActive, playerActive.moves[selection], botActive, switchToWho = None, botParty = gymLeaderParty)
+        botMiscText = f"{gymLeaderParty.partyLeaderName} uses {battle.whatBotMoveUsedRecently().name}"
+    elif botThinking:
+        d = (pygame.time.get_ticks() - initialTick) // 500 % 4
+        botMiscText = f"The bot is thinking" + "." * d
 
     drawHpBar(playerActive, 0, 0)
     drawHpBar(botActive, 500, 500)
@@ -55,10 +67,11 @@ while running:
         screen.blit(moveText, (5, 155 + playerActive.moves.index(move)*30))
         if playerActive.moves.index(move) == selection:
             pygame.draw.rect(screen, (255,255,255), moveBackground, 2)
-    screen.blit(font.render(battle.whatBotMoveUsedRecently().name if battle.whatBotMoveUsedRecently() is not None else "No move used", True, (255,255,255)), (630,430))
     creature2text = font.render(f"{botActive.name}: {botActive.currenthp}/{botActive.maxhp}", True, (255,255,255))
     screen.blit(creature1text, (0,100))
     screen.blit(creature2text,(630,470))
+    screen.blit(font.render(botMiscText, True, (255,255,255), wraplength=500), (0, 500))
+    screen.blit(font.render(miscText, True, (255,255,255), wraplength=500), (0, 300))
     pygame.display.flip()
     clock.tick(60)
 pygame.quit()
