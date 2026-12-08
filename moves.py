@@ -12,14 +12,14 @@ aquaRing = Move('water',30,100,'Aqua Ring', healEffect, effectChance=100, affect
 waterJet = Move('water',40,100,'Water Jet', None, priority=1)
 #Grass
 mossyMash = Move('grass',60,100,'Mossy Mash', None)
-overgrowth = Move('grass',30,100,'Overgrowth', selfBuffingEffect, 1, 1, 1, 60, affected='user')
+overgrowth = Move('grass',30,100,'Overgrowth', selfBuffingEffect, 1, 1, 1, 40, affected='user')
 leechLife = Move('grass',20,100,'Leech Life', healEffect, effectChance=100, affected='user')
 #Normal
 cookItUp = Move('normal',80,100,'Cook It Up', selfBuffingEffect, 1, 1, 1, 20, affected='user')
 quickAttack = Move('normal',40,100,'Quick Attack', None, priority=1)
 thrash = Move('normal',100,100,'Thrash', selfBuffingEffect, 0, -1, -1, 100, affected='user')
 lunge = Move('normal', 60, 100, 'Lunge', None)
-pressureCook = Move('normal', 20, 100, 'Pressure Cook', selfBuffingEffect, 1, 1, 1, 100, affected='user')
+pressureCook = Move('normal', 20, 100, 'Pressure Cook', selfBuffingEffect, 1, 1, 1, 60, affected='user')
 duelToTheDeath = Move('normal',0,100,'Duel to the Death', selfBuffingEffect, 2, -2, 0, 100, affected='user')
 #Electric
 staticScramble = Move('electric',70,90,'Static Scramble', staticScrambleEffect, effectChance=30, affected='user')
