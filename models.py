@@ -46,8 +46,9 @@ class Creature:
         self.attackBuff = self.defenseBuff = self.speedBuff = 0
 
 class Party:
-    def __init__(self, p1, p2=None, p3=None):
+    def __init__(self, partyLeaderName, p1, p2=None, p3=None):
         self.party = [p1]
+        self.partyLeaderName = partyLeaderName
         if p2 is not None:
             self.party.append(p2)
         if p3 is not None:
