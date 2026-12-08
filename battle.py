@@ -152,7 +152,3 @@ def botChooseMove(user, target):
             bestDamage = damage
             bestMove = move
     return bestMove
-
-def whatBotMoveUsedRecently():
-    global botRecentlyUsedMove
-    return botRecentlyUsedMove
