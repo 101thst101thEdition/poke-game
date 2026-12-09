@@ -1,2 +1,6 @@
 .env
+<<<<<<< HEAD
 __pycache__/
+=======
+__pycache__/
+>>>>>>> a600e0478fe0ca36b9e1b4639b7e7f20955f5dd7
