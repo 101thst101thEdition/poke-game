@@ -18,8 +18,9 @@ class Move:
         return self.name
 
 class Creature:
-    def __init__(self, ctype, maxhp, attack, defense, speed, startingMove, shownName, move2 = None, move3 = None):
+    def __init__(self, ctype, maxhp, attack, defense, speed, startingMove, shownName, move2 = None, move3 = None, type2 = None):
         self.type = ctype
+        self.type2 = type2
         self.maxhp = maxhp
         self.currenthp = maxhp
         self.attack = attack
@@ -38,6 +39,8 @@ class Creature:
         self.defenseBuff = 0
         self.speedBuff = 0
     def __str__(self):
+        if self.type2 is not None:
+            return f"{self.name} ({self.type}/{self.type2}) - HP: {self.currenthp}/{self.maxhp}, Attack: {self.attack}, Defense: {self.defense}, Speed: {self.speed}, Moves: {[move.name for move in self.moves]}"
         return f"{self.name} ({self.type}) - HP: {self.currenthp}/{self.maxhp}, Attack: {self.attack}, Defense: {self.defense}, Speed: {self.speed}, Moves: {[move.name for move in self.moves]}"
     def isAlive(self):
         return self.currenthp > 0

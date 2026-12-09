@@ -11,8 +11,13 @@ def attack(attacker, victim, move):
             typeMultiplier = 2
         elif victim.type in notVeryEffective.get(move.type, []):
             typeMultiplier = 0.5
+        if victim.type2 is not None:
+            if victim.type2 in superEffective.get(move.type, []):
+                typeMultiplier *= 2
+            elif victim.type2 in notVeryEffective.get(move.type, []):
+                typeMultiplier *= 0.5
         randomFactor = random.uniform(0.85,1)
-        if move.type == attacker.type:
+        if move.type == attacker.type or move.type == attacker.type2:
             stab = 1.25
         else: stab = 1
         base   = (move.power * (attacker.attack*attacker.tempAttack) / (victim.defense*victim.tempDefense)) / 5 + 2
@@ -116,8 +121,13 @@ def botChooseMove(user, target):
             typeMultiplier = 2
         elif target.type in notVeryEffective.get(move.type, []):
             typeMultiplier = 0.5
+        if target.type2 is not None:
+            if target.type2 in superEffective.get(move.type, []):
+                typeMultiplier *= 2
+            elif target.type2 in notVeryEffective.get(move.type, []):
+                typeMultiplier *= 0.5
         randomFactor = 1
-        if move.type == user.type:
+        if move.type == user.type or move.type == user.type2:
             stab = 1.25
         else: stab = 1
         base   = (move.power * (user.attack*user.tempAttack) / (target.defense*target.tempDefense)) / 5 + 2
