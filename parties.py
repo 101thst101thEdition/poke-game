@@ -6,4 +6,4 @@ gymLeaderMausef = buildCreature('Mausef')
 gymLeaderPurven = buildCreature('Purven')
 gymLeaderParty = Party("Gym Leader",gymLeaderEevee,gymLeaderPurven, gymLeaderMausef)
 
-playerParty = Party("Player", voltile)
+playerParty = Party("Player", zekrom, ho_oh, eevee)

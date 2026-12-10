@@ -13,6 +13,7 @@ duelToTheDeath = Move('normal',0,100,'Duel to the Death', 'status', selfBuffingE
 staticScramble = Move('electric',70,90,'Static Scramble', 'special', staticScrambleEffect, effectChance=50, affected='user', extraDescription="Can randomly increase or decrease user's stats.")
 powerSavingMode = Move('electric',0,100,'Power Saving Mode', 'status', selfBuffingEffect, -1, -1, -1, -1, -1, 100, affected='victim', extraDescription="Reduces the target's stats.")
 thunderShock = Move('electric',50,100,'Thunder Shock', 'status', None)
+fusionBolt = Move('electric', 100, 100, 'Fusion Bolt', 'physical', None)
 #Fairy
 disarmingVoice = Move('fairy', 40, 100, 'Disarming Voice', 'special', None)
 #Dark 

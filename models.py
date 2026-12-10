@@ -60,13 +60,17 @@ class Creature:
         self.attackBuff = self.defenseBuff = self.specialAttackBuff = self.specialDefenseBuff = self.speedBuff = 0
 
 class Party:
-    def __init__(self, partyLeaderName, p1, p2=None, p3=None):
+    def __init__(self, partyLeaderName, p1, p2=None, p3=None, p4=None, p5=None):
         self.party = [p1]
         self.partyLeaderName = partyLeaderName
         if p2 is not None:
             self.party.append(p2)
         if p3 is not None:
             self.party.append(p3)
+        if p4 is not None:
+            self.party.append(p4)
+        if p5 is not None:
+            self.party.append(p5)
         self.activeSlot = 0
     def getLiving(self):
         d = []
