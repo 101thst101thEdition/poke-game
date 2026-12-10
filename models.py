@@ -1,8 +1,9 @@
 class Move:
-    def __init__(self, mtype, power, accuracy, shownName, effect, effectX=None, effectY=None, effectZ=None, effectChance=None, affected=None, priority=0):
+    def __init__(self, mtype, power, accuracy, attackingType, shownName, effect, effectX=None, effectY=None, effectZ=None, effectChance=None, affected=None, priority=0):
         self.type = mtype
         self.power = power
         self.accuracy = accuracy
+        self.attackingType = attackingType
         self.name = shownName
         self.effect = effect
         self.priority = priority
@@ -18,13 +19,15 @@ class Move:
         return self.name
 
 class Creature:
-    def __init__(self, ctype, maxhp, attack, defense, speed, startingMove, shownName, move2 = None, move3 = None, type2 = None):
+    def __init__(self, ctype, maxhp, attack, defense, specialAttack, specialDefense, speed, startingMove, shownName, move2 = None, move3 = None, type2 = None):
         self.type = ctype
         self.type2 = type2
         self.maxhp = maxhp
         self.currenthp = maxhp
         self.attack = attack
         self.defense = defense
+        self.specialAttack = specialAttack
+        self.specialDefense = specialDefense
         self.speed = speed
         self.moves = [startingMove]
         if move2 is not None:
@@ -40,8 +43,8 @@ class Creature:
         self.speedBuff = 0
     def __str__(self):
         if self.type2 is not None:
-            return f"{self.name} ({self.type}/{self.type2}) - HP: {self.currenthp}/{self.maxhp}, Attack: {self.attack}, Defense: {self.defense}, Speed: {self.speed}, Moves: {[move.name for move in self.moves]}"
-        return f"{self.name} ({self.type}) - HP: {self.currenthp}/{self.maxhp}, Attack: {self.attack}, Defense: {self.defense}, Speed: {self.speed}, Moves: {[move.name for move in self.moves]}"
+            return f"{self.name} ({self.type}/{self.type2}) - HP: {self.currenthp}/{self.maxhp}, Attack: {self.attack}, Defense: {self.defense}, Special Attack: {self.specialAttack}, Special Defense: {self.specialDefense}, Speed: {self.speed}, Moves: {[move.name for move in self.moves]}"
+        return f"{self.name} ({self.type}) - HP: {self.currenthp}/{self.maxhp}, Attack: {self.attack}, Defense: {self.defense}, Special Attack: {self.specialAttack}, Special Defense: {self.specialDefense}, Speed: {self.speed}, Moves: {[move.name for move in self.moves]}"
     def isAlive(self):
         return self.currenthp > 0
     def resetTempBuffs(self):
