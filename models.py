@@ -1,16 +1,20 @@
 class Move:
-    def __init__(self, mtype, power, accuracy, attackingType, shownName, effect, effectX=None, effectY=None, effectZ=None, effectChance=None, affected=None, priority=0):
+    def __init__(self, mtype, power, accuracy, shownName, category, effect, attackChange = None, defenseChange = None, specialAttackChange = None, specialDefenseChange = None, speedChange = None, effectChance=None, affected=None, priority=0, extraDescription=""):
         self.type = mtype
         self.power = power
         self.accuracy = accuracy
-        self.attackingType = attackingType
+        self.category = category
         self.name = shownName
         self.effect = effect
         self.priority = priority
+        self.extraDescription = extraDescription
+        self.moveDescription = f"{self.name} ({self.type}) - P: {self.power}, Acc: {self.accuracy}%, {self.extraDescription}"
         if self.effect is not None:
-            self.effectX = effectX
-            self.effectY = effectY
-            self.effectZ = effectZ
+            self.attackChange = attackChange
+            self.defenseChange = defenseChange
+            self.specialAttackChange = specialAttackChange
+            self.specialDefenseChange = specialDefenseChange
+            self.speedChange = speedChange
             self.effectChance = effectChance
             self.affected = affected
     def __str__(self):
@@ -37,9 +41,13 @@ class Creature:
         self.name = shownName
         self.tempAttack = 1
         self.tempDefense = 1
+        self.tempSpecialAttack = 1
+        self.tempSpecialDefense = 1
         self.tempSpeed = 1
         self.attackBuff = 0
         self.defenseBuff = 0
+        self.specialAttackBuff = 0
+        self.specialDefenseBuff = 0
         self.speedBuff = 0
     def __str__(self):
         if self.type2 is not None:
@@ -48,8 +56,8 @@ class Creature:
     def isAlive(self):
         return self.currenthp > 0
     def resetTempBuffs(self):
-        self.tempAttack = self.tempDefense = self.tempSpeed = 1
-        self.attackBuff = self.defenseBuff = self.speedBuff = 0
+        self.tempAttack = self.tempDefense = self.tempSpecialAttack = self.tempSpecialDefense = self.tempSpeed = 1
+        self.attackBuff = self.defenseBuff = self.specialAttackBuff = self.specialDefenseBuff = self.speedBuff = 0
 
 class Party:
     def __init__(self, partyLeaderName, p1, p2=None, p3=None):

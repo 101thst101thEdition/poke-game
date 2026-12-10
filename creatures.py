@@ -14,7 +14,7 @@ creatureData = {
     #Electric Pokemon
     'Voltile':{
         'type':'electric','hp':65,'attack':75,'defense':40,'specialAttack':80,'specialDefense':60,'speed':70,
-        'moves':[staticScramble, thunderShock, powerSavingMode]
+        'moves':[staticScramble, thunderShock, quickAttack]
     }
 }
 

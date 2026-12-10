@@ -24,12 +24,15 @@ def damageCalculation(attacker, victim, move, randomizeOverride=None):
     if move.type == attacker.type or move.type == attacker.type2:
                 stab = 1.5
     else: stab = 1
-    base   = (move.power * (attacker.attack*attacker.tempAttack) / (victim.defense*victim.tempDefense)) / 5 + 2
+    if move.category == 'physical':
+        base   = (move.power * (attacker.attack*attacker.tempAttack) / (victim.defense*victim.tempDefense)) / 5 + 2
+    elif move.category == 'special':
+        base   = (move.power * (attacker.specialAttack*attacker.tempSpecialAttack) / (victim.specialDefense*victim.tempSpecialDefense)) / 5 + 2
     damage = base * typeMultiplier * randomFactor * stab
     return damage, typeMultiplier
 
 def attack(attacker, victim, move):
-    if move.power>0:
+    if move.category != 'status':
         damage, typeMultiplier = damageCalculation(attacker, victim, move)
         if typeMultiplier == 0:
             print(f"{attacker.name} used {move.name}!")
@@ -57,13 +60,13 @@ def attack(attacker, victim, move):
             print(f"{victim.name}'s HP: {victim.currenthp}/{victim.maxhp}")
             if move.effect is not None:
                 if random.randint(1, 100) <= move.effectChance:
-                    move.effect(attacker if move.affected == 'user' else victim, move.effectX, move.effectY, move.effectZ, damage)
+                    move.effect(attacker if move.affected == 'user' else victim, move.attackChange, move.defenseChange, move.specialAttackChange, move.specialDefenseChange, move.speedChange, damage)
         else: print('Miss!')
     else:
         if random.randint(1,100) <= move.accuracy:
             if move.effect is not None:
                 if random.randint(1, 100) <= move.effectChance:
-                    move.effect(attacker if move.affected == 'user' else victim, move.effectX, move.effectY, move.effectZ, 0)
+                    move.effect(attacker if move.affected == 'user' else victim, move.attackChange, move.defenseChange, move.specialAttackChange, move.specialDefenseChange, move.speedChange, 0)
 
 botRecentlyUsedMove = None
 def playRound(creature1, move1, creature2, switchToWho = None, botParty = None):
@@ -136,13 +139,15 @@ def botChooseMove(user, target):
         damage, typeMultiplier = damageCalculation(user, target, move, randomizeOverride=1)
         statusEffectScore = 0
         if move.effect not in(None, staticScrambleEffect, healEffect):
-            effectX = move.effectX if move.effectX is not None else 0
-            effectY = move.effectY if move.effectY is not None else 0
-            effectZ = move.effectZ if move.effectZ is not None else 0
+            attackChange = move.attackChange if move.attackChange is not None else 0
+            defenseChange = move.defenseChange if move.defenseChange is not None else 0
+            specialAttackChange = move.specialAttackChange if move.specialAttackChange is not None else 0
+            specialDefenseChange = move.specialDefenseChange if move.specialDefenseChange is not None else 0
+            speedChange = move.speedChange if move.speedChange is not None else 0
             if move.affected == 'user':
-                statusEffectScore = (effectX + effectY + effectZ) * 15 * move.effectChance/100
+                statusEffectScore = (attackChange + defenseChange + specialAttackChange + specialDefenseChange + speedChange) * 15 * move.effectChance/100
             elif move.affected == 'victim':
-                statusEffectScore = abs(effectX + effectY + effectZ) * 12 * move.effectChance/100
+                statusEffectScore = abs(attackChange + defenseChange + specialAttackChange + specialDefenseChange + speedChange) * 12 * move.effectChance/100
         elif move.effect is staticScrambleEffect:
             statusEffectScore = 10
         elif move.effect is healEffect:
