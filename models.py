@@ -8,7 +8,7 @@ class Move:
         self.effect = effect
         self.priority = priority
         self.extraDescription = extraDescription
-        self.moveDescription = f"{self.name} ({self.type}) - P: {self.power}, Acc: {self.accuracy}%, {self.extraDescription}"
+        self.moveDescription = f"{self.name} - P: {self.power}, Acc: {self.accuracy}%, {self.extraDescription}"
         if self.effect is not None:
             self.attackChange = attackChange
             self.defenseChange = defenseChange

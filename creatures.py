@@ -11,6 +11,9 @@ creatureData = {
         'type':'normal','hp':70,'attack':40,"defense":85,'specialAttack':50,'specialDefense':60,'speed':40,
         'moves': [thrash, pressureCook, quickAttack]
     },
+    'Eevee':{
+        'type':'normal','hp':55,'attack':55,'defense':50,'specialAttack':45,'specialDefense':65,'speed':55,
+        'moves':[quickAttack, swift, disarmingVoice]},
     #Electric Pokemon
     'Voltile':{
         'type':'electric','hp':65,'attack':75,'defense':40,'specialAttack':80,'specialDefense':60,'speed':70,
