@@ -3,40 +3,57 @@ from moves import *
 from typechart import *
 from parties import *
 import random
+import math
+
+def damageCalculation(attacker, victim, move, randomizeOverride=None):
+    typeMultiplier = 1
+    if victim.type in superEffective.get(move.type, []):
+        typeMultiplier *= 2
+    elif victim.type in notVeryEffective.get(move.type, []):
+        typeMultiplier *= 0.5
+    elif victim.type in immune.get(move.type, []):
+        typeMultiplier *= 0
+    if victim.type2 is not None:
+        if victim.type2 in superEffective.get(move.type, []):
+            typeMultiplier *= 2
+        elif victim.type2 in notVeryEffective.get(move.type, []):
+            typeMultiplier *= 0.5
+        elif victim.type2 in immune.get(move.type, []):
+                typeMultiplier *= 0
+    randomFactor = random.uniform(0.85,1) if randomizeOverride is None else randomizeOverride
+    if move.type == attacker.type or move.type == attacker.type2:
+                stab = 1.5
+    else: stab = 1
+    base   = (move.power * (attacker.attack*attacker.tempAttack) / (victim.defense*victim.tempDefense)) / 5 + 2
+    damage = base * typeMultiplier * randomFactor * stab
+    return damage, typeMultiplier
 
 def attack(attacker, victim, move):
     if move.power>0:
-        typeMultiplier = 1
-        if victim.type in superEffective.get(move.type, []):
-            typeMultiplier = 2
-        elif victim.type in notVeryEffective.get(move.type, []):
-            typeMultiplier = 0.5
-        if victim.type2 is not None:
-            if victim.type2 in superEffective.get(move.type, []):
-                typeMultiplier *= 2
-            elif victim.type2 in notVeryEffective.get(move.type, []):
-                typeMultiplier *= 0.5
-        randomFactor = random.uniform(0.85,1)
-        if move.type == attacker.type or move.type == attacker.type2:
-            stab = 1.25
-        else: stab = 1
-        base   = (move.power * (attacker.attack*attacker.tempAttack) / (victim.defense*victim.tempDefense)) / 5 + 2
-        damage = base * typeMultiplier * randomFactor * stab
+        damage, typeMultiplier = damageCalculation(attacker, victim, move)
+        if typeMultiplier == 0:
+            print(f"{attacker.name} used {move.name}!")
+            print("It has no effect...")
+            return
         if random.randint(1,100) <= move.accuracy:
             if random.randint(1,12) == 1:
                 damage *= 1.5
                 print("The attack seems to be strong...")
-            damage = round(damage)
+            damage = math.ceil(damage)
             if damage < 1:
                 damage = 1
             if damage > victim.currenthp:
                 damage = victim.currenthp
             victim.currenthp -= damage
             print(f"Damage: {damage}")
-            if typeMultiplier == 2:
+            if typeMultiplier == 4:
+                print("It's critically effective!")
+            elif typeMultiplier == 2:
                 print("It's super effective!")
             elif typeMultiplier == 0.5:
                 print("It's not very effective...")
+            elif typeMultiplier == 0.25:
+                print("It's very ineffective...")
             print(f"{victim.name}'s HP: {victim.currenthp}/{victim.maxhp}")
             if move.effect is not None:
                 if random.randint(1, 100) <= move.effectChance:
@@ -116,22 +133,7 @@ def botChooseMove(user, target):
     bestMove = user.moves[0]
     bestDamage = 0
     for move in user.moves:
-        typeMultiplier = 1
-        if target.type in superEffective.get(move.type, []):
-            typeMultiplier = 2
-        elif target.type in notVeryEffective.get(move.type, []):
-            typeMultiplier = 0.5
-        if target.type2 is not None:
-            if target.type2 in superEffective.get(move.type, []):
-                typeMultiplier *= 2
-            elif target.type2 in notVeryEffective.get(move.type, []):
-                typeMultiplier *= 0.5
-        randomFactor = 1
-        if move.type == user.type or move.type == user.type2:
-            stab = 1.25
-        else: stab = 1
-        base   = (move.power * (user.attack*user.tempAttack) / (target.defense*target.tempDefense)) / 5 + 2
-        damage = base * typeMultiplier * randomFactor * stab * (move.accuracy/100)
+        damage, typeMultiplier = damageCalculation(user, target, move, randomizeOverride=1)
         statusEffectScore = 0
         if move.effect not in(None, staticScrambleEffect, healEffect):
             effectX = move.effectX if move.effectX is not None else 0
@@ -162,7 +164,6 @@ def botChooseMove(user, target):
             bestDamage = damage
             bestMove = move
     return bestMove
-
 def whatBotMoveUsedRecently():
     global botRecentlyUsedMove
     return botRecentlyUsedMove
